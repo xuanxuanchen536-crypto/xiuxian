@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青州仙途 · 掌门问道录</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles_v9.css" />
+  <link rel="stylesheet" href="styles_v10_11.css" />
+  <link rel="stylesheet" href="styles_v15.css" />
+  <link rel="stylesheet" href="styles_v15.css?v=20261218-v15d" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Workspace Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" title="点击修改宗门名号" id="btn-rename-sect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="sect-title-group">
+          <span class="sect-name" id="top-sect-name">青云宗</span>
+          <span class="badge-pill badge-subtle" id="top-territory-badge">荒山破庙</span>
+          <span class="badge-pill badge-vassal hidden" id="top-vassal-badge">附属</span>
+        </div>
+        <div class="divider-v"></div>
+        <div class="stat-chips">
+          <div class="stat-chip" title="当前历法与寿命">
+            <span class="stat-label" data-jargon-key="dateLabel">纪年</span>
+            <span class="stat-val tabular" id="top-date">第1年·1旬</span>
+          </div>
+          <div class="stat-chip" title="掌门自身境界与战力">
+            <span class="stat-label" data-jargon-key="masterLabel">掌门</span>
+            <span class="stat-val tabular" id="top-master-realm">炼气一层</span>
+          </div>
+          <div class="stat-chip" title="可用灵石与每旬净产出">
+            <span class="stat-label" data-jargon-key="stoneLabel">灵石</span>
+            <span class="stat-val tabular"><span id="top-stones">120</span> <small id="top-stone-delta" class="delta-pos">+0</small></span>
+          </div>
+          <div class="stat-chip" title="宗门综合战力">
+            <span class="stat-label" data-jargon-key="powerLabel">总战力</span>
+            <span class="stat-val tabular" id="top-power">0</span>
+          </div>
+          <div class="stat-chip" title="怀璧其罪：曝光度越高越容易招来强敌觊觎">
+            <span class="stat-label" data-jargon-key="exposureLabel">曝光度</span>
+            <span class="stat-val tabular" id="top-exposure">5%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="speed-group" role="group" aria-label="时间流速">
+          <button class="speed-btn" id="btn-speed-0" data-speed="0" title="暂停 (Space)">暂停</button>
+          <button class="speed-btn active" id="btn-speed-1" data-speed="1" title="1倍速">1x</button>
+          <button class="speed-btn" id="btn-speed-2" data-speed="2" title="2倍速">2x</button>
+          <button class="speed-btn step-btn" id="btn-step-tick" title="手动推进一旬">下一旬</button>
+        </div>
+
+        <button class="tool-btn v9-hide-oa" id="btn-toggle-jargon" title="一键切换职场黑话 / 修仙原味">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span id="jargon-btn-text">黑话伪装</span>
+        </button>
+
+        <button class="tool-btn v9-hide-oa" id="btn-toggle-art" title="切换画面插画显示（隐蔽摸鱼可关闭插画）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span id="art-btn-text">画面</span>
+        </button>
+
+        <button class="tool-btn" id="btn-toggle-theme" title="切换「青绿宣纸」/「玄墨流金」画风">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="v9-theme-label">青绿宣纸</span>
+        </button>
+
+        <button class="tool-btn icon-only" id="btn-toggle-sound" title="声音已静音（点击开启极轻按键提示音）">
+          <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg id="sound-icon-on" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+
+        <button class="tool-btn boss-btn v9-hide-oa" id="btn-boss-key" title="老板键 (快捷键 Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>老板键 Esc</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Region Workspace -->
+    <div class="workspace-body">
+      <!-- Left Primary Navigation Rail -->
+      <nav class="left-rail" aria-label="主导航">
+        <div class="rail-avatar" id="rail-master-avatar" title="掌门状态">掌</div>
+        <button class="rail-item active" data-tab="messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>山门传讯</span>
+          <span class="rail-badge hidden" id="badge-messages">0</span>
+        </button>
+        <button class="rail-item" data-tab="master">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18h18v2H3v-2z"/><path d="M5 16l-2-9 5 4 4-6 4 6 5-4-2 9H5z"/></svg>
+          <span>掌门仙宫</span>
+          <span class="rail-badge hidden" id="badge-master">!</span>
+        </button>
+        <button class="rail-item" data-tab="estate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+          <span>洞天福地</span>
+          <span class="rail-badge hidden" id="badge-estate">!</span>
+        </button>
+        <button class="rail-item" data-tab="directory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>弟子图鉴</span>
+          <span class="rail-count" id="rail-disciple-count">0</span>
+        </button>
+        <button class="rail-item" data-tab="dungeon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>秘境探险</span>
+          <span class="rail-count hidden" id="rail-dungeon-count">0</span>
+        </button>
+        <button class="rail-item" data-tab="affairs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>宗门大政</span>
+          <span class="rail-badge hidden" id="badge-affairs">!</span>
+        </button>
+        <button class="rail-item" data-tab="world">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>青州山河</span>
+          <span class="rail-badge hidden" id="badge-world">!</span>
+        </button>
+        <button class="rail-item" data-tab="rankings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          <span>风云金榜</span>
+        </button>
+        <button class="rail-item" data-tab="codex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>仙途图鉴</span>
+          <span class="rail-badge hidden" id="badge-codex">!</span>
+        </button>
+        <button class="rail-item" data-tab="reincarnation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span>轮回仙境</span>
+        </button>
+
+        <div class="rail-spacer"></div>
+        <div class="rail-life-tag" id="rail-life-num" title="当前转世轮回数">第1世</div>
+      </nav>
+
+      <!-- Tab Content Area -->
+      <main class="main-stage" id="main-stage">
+        <!-- View 1: Messages (Default 2-pane Lark chat layout) -->
+        <section class="tab-view active" id="view-messages">
+          <aside class="channel-list-pane">
+            <div class="pane-header">
+              <h2 class="pane-title">宗门玉简</h2>
+              <span class="pane-sub" id="pending-approvals-summary">无待批</span>
+            </div>
+            <div class="channel-items" id="channel-list"></div>
+            <div class="quick-status-card" id="sidebar-mini-panel"></div>
+          </aside>
+          <div class="chat-pane">
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <span class="chat-title" id="active-channel-name">宗门大群</span>
+                <span class="chat-desc" id="active-channel-desc">全宗日常汇报、突破喜报与突发公告</span>
+              </div>
+              <div class="chat-header-actions">
+                <button class="btn-ghost-sm" id="btn-quick-recruit">加急招新 (-60)</button>
+                <button class="btn-ghost-sm" id="btn-quick-tournament">开启大比</button>
+              </div>
+            </div>
+            <div class="chat-stream" id="chat-stream"></div>
+            <div class="chat-footer-bar">
+              <span class="footer-hint" id="chat-footer-hint">掌门可在上方审批卡片直接批示，或使用右侧快捷指令发布群公告</span>
+              <div class="footer-quick-cmds">
+                <button class="cmd-pill" id="btn-cmd-preach" title="消耗30灵石讲道，全体弟子增进修为与忠诚">开坛讲道 (-30灵石)</button>
+                <button class="cmd-pill" id="btn-cmd-feast" title="消耗50灵石摆庆功宴，大幅安抚人心">赐下灵宴 (-50灵石)</button>
+                <button class="cmd-pill" id="btn-cmd-seclusion" title="掌门消耗灵石立刻闭关修炼一次">掌门闭关</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: Master Palace -->
+        <section class="tab-view" id="view-master">
+          <div class="scroll-canvas" id="master-canvas"></div>
+        </section>
+
+        <!-- View 2: Estate (Buildings, KPIs, Alchemy) -->
+        <section class="tab-view" id="view-estate">
+          <div class="scroll-canvas" id="estate-canvas"></div>
+        </section>
+
+        <!-- View 3: Directory (Disciple Cards & Detailed Profile Inspector) -->
+        <section class="tab-view" id="view-directory">
+          <aside class="directory-list-pane">
+            <div class="pane-header">
+              <h2 class="pane-title">门下名录</h2>
+              <button class="btn-primary-xs" id="btn-dir-recruit">+ 招新</button>
+            </div>
+            <div class="dir-filters">
+              <input type="text" class="search-input" id="dir-search" placeholder="搜索姓名、体质、性格..." />
+              <div class="filter-pills" id="dir-rank-filters">
+                <button class="filter-pill active" data-rank="all">全部</button>
+                <button class="filter-pill" data-rank="elder">长老</button>
+                <button class="filter-pill" data-rank="true">真传</button>
+                <button class="filter-pill" data-rank="inner">内门</button>
+                <button class="filter-pill" data-rank="outer">外门</button>
+                <button class="filter-pill" data-rank="servant">杂役</button>
+              </div>
+            </div>
+            <div class="disciple-list" id="disciple-list"></div>
+          </aside>
+          <div class="inspector-pane" id="disciple-inspector">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- View 4: Dungeon (Expeditions) -->
+        <section class="tab-view" id="view-dungeon">
+          <div class="scroll-canvas" id="dungeon-canvas"></div>
+        </section>
+
+        <!-- View 5: Sect Affairs (Greed Slider, Master Cultivation, Orgs, Tournament, Trump Cards) -->
+        <section class="tab-view" id="view-affairs">
+          <div class="scroll-canvas" id="affairs-canvas"></div>
+        </section>
+
+        <!-- View 4: External World (Sects Leaderboard, Vassalage, Exposure, Fugitives) -->
+        <section class="tab-view" id="view-world">
+          <div class="scroll-canvas" id="world-canvas"></div>
+        </section>
+
+        <!-- View: Rankings (Prodigy & Power Leaderboards) -->
+        <section class="tab-view" id="view-rankings">
+          <div class="scroll-canvas" id="rankings-canvas"></div>
+        </section>
+
+        <!-- View: Codex & Achievements Hall (v11) -->
+        <section class="tab-view" id="view-codex">
+          <div class="scroll-canvas" id="codex-canvas"></div>
+        </section>
+
+        <!-- View 5: Reincarnation Hall -->
+        <section class="tab-view" id="view-reincarnation">
+          <div class="scroll-canvas" id="reincarnation-canvas"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal Layer (Tournament / War / Reincarnation Settlement / Rename) -->
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <!-- Toast Stack -->
+    <div class="toast-stack" id="toast-stack"></div>
+  </div>
+
+  <!-- Boss Key Fake Enterprise Chat / Excel Overlay (Esc, Tab to switch sheet) -->
+  <div class="boss-overlay hidden" id="boss-overlay" aria-hidden="true">
+    <header class="boss-topbar">
+      <div class="boss-brand">
+        <span class="boss-logo">Feishu</span>
+        <span class="boss-sep">|</span>
+        <span id="boss-title-text">产品研发中心 · Q4 核心迭代协同工作台</span>
+      </div>
+      <div class="boss-hint">Tab 切换工作群 / Excel预算表 · 按 Esc 恢复工作区</div>
+    </header>
+    <div class="boss-body" id="boss-chat-view">
+      <aside class="boss-sidebar">
+        <div class="boss-search">搜索联系人、群组、云文档 (Ctrl+K)</div>
+        <div class="boss-conv active">
+          <div class="boss-conv-title">Q4 核心链路优化评审群</div>
+          <div class="boss-conv-sub">后端-张工：灰度指标已拉齐，请查看...</div>
+        </div>
+        <div class="boss-conv">
+          <div class="boss-conv-title">产研周报同步（12月第1周）</div>
+          <div class="boss-conv-sub">PMO-林琳：本周 OKR 推进率 84.2%</div>
+        </div>
+        <div class="boss-conv">
+          <div class="boss-conv-title">基础设施成本治理专项</div>
+          <div class="boss-conv-sub">SRE-陈：K8s 节点弹性缩容已生效</div>
+        </div>
+        <div class="boss-conv">
+          <div class="boss-conv-title">客户成功工单升级通道</div>
+          <div class="boss-conv-sub">客服-周敏：已闭环处理 #4921</div>
+        </div>
+      </aside>
+      <main class="boss-main">
+        <div class="boss-chat-head">Q4 核心链路优化评审群 (18)</div>
+        <div class="boss-chat-content">
+          <div class="boss-msg">
+            <div class="boss-avatar">张</div>
+            <div>
+              <div class="boss-sender">张伟 · 架构师 <span class="boss-time">14:08</span></div>
+              <div class="boss-bubble">P99 延迟从 142ms 降到 68ms 了，缓存穿透的布隆过滤器策略今天下午合入主干，@产品经理 帮忙看下埋点口径是否一致。</div>
+            </div>
+          </div>
+          <div class="boss-msg">
+            <div class="boss-avatar" style="background:#00B365">林</div>
+            <div>
+              <div class="boss-sender">林琳 · PMO <span class="boss-time">14:15</span></div>
+              <div class="boss-bubble">附件为本周全链路 SLA 统计表，麻烦各位负责人核对一下各自模块数据，下班前冻结版本：</div>
+              <table class="boss-table">
+                <thead>
+                  <tr><th>模块名称</th><th>负责人</th><th>可用性 SLA</th><th>P95 响应</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>统一鉴权网关</td><td>张伟</td><td>99.98%</td><td>24ms</td><td>已验收</td></tr>
+                  <tr><td>审批流状态机</td><td>王磊</td><td>99.95%</td><td>41ms</td><td>灰度中</td></tr>
+                  <tr><td>消息推送总线</td><td>李雪</td><td>99.99%</td><td>19ms</td><td>已上线</td></tr>
+                  <tr><td>报表异步导出</td><td>陈哲</td><td>99.92%</td><td>112ms</td><td>压测中</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="boss-msg">
+            <div class="boss-avatar" style="background:#7B61FF">王</div>
+            <div>
+              <div class="boss-sender">王磊 · 后端 <span class="boss-time">14:22</span></div>
+              <div class="boss-bubble">收到，审批流并发锁冲突的 case 已经补了单元测试，今晚发预发环境回归。</div>
+            </div>
+          </div>
+        </div>
+        <div class="boss-input-fake">回复 Q4 核心链路优化评审群...（Enter 发送，Shift+Enter 换行）</div>
+      </main>
+    </div>
+
+    <div class="boss-excel-sheet hidden" id="boss-excel-view">
+      <div class="boss-excel-toolbar">
+        <span>Q4_研发中心年度预算与人效核算表.xlsx</span>
+        <span>公式：=SUM(C2:F6) · 自动保存于云端</span>
+      </div>
+      <table class="boss-excel-table">
+        <thead>
+          <tr><th></th><th>A (成本中心)</th><th>B (Q3 实际支出)</th><th>C (Q4 预算额度)</th><th>D (同比降本)</th><th>E (人效产出比)</th><th>F (审批状态)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>基础架构与云底座</td><td>¥ 428,500</td><td>¥ 390,000</td><td>-8.98%</td><td>142.4%</td><td>CFO 已批</td></tr>
+          <tr><td>2</td><td>核心业务中台研发</td><td>¥ 612,000</td><td>¥ 595,000</td><td>-2.78%</td><td>168.1%</td><td>CFO 已批</td></tr>
+          <tr><td>3</td><td>大模型推理算力池</td><td>¥ 310,400</td><td>¥ 360,000</td><td>+15.98%</td><td>194.5%</td><td>战略增投</td></tr>
+          <tr><td>4</td><td>安全风控与合规审计</td><td>¥ 145,000</td><td>¥ 140,000</td><td>-3.45%</td><td>118.0%</td><td>已归档</td></tr>
+          <tr><td>5</td><td>渠道外包与交付专项</td><td>¥ 218,000</td><td>¥ 185,000</td><td>-15.14%</td><td>131.2%</td><td>压减执行</td></tr>
+          <tr><td>6</td><td><strong>合计汇总</strong></td><td><strong>¥ 1,713,900</strong></td><td><strong>¥ 1,670,000</strong></td><td><strong>-2.56%</strong></td><td><strong>150.8%</strong></td><td><strong>已冻结</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/data_v3.js"></script>
+  <script src="js/data_v4.js"></script>
+  <script src="js/data_v5.js"></script>
+  <script src="js/data_v7.js"></script>
+  <script src="js/data_v9.js"></script>
+  <script src="js/data_v10_11.js?v=20261218-v15"></script>
+  <script src="js/data_v12_balance.js"></script>
+  <script src="js/data_v15.js"></script>
+  <script src="js/engine.js?v=20261218-v15"></script>
+  <script src="js/engine_v3.js?v=20261218-v15"></script>
+  <script src="js/engine_v4.js"></script>
+  <script src="js/engine_v5.js"></script>
+  <script src="js/engine_v6.js"></script>
+  <script src="js/engine_v7.js?v=20261218-v15"></script>
+  <script src="js/engine_v9.js"></script>
+  <script src="js/engine_v10_11.js?v=20261218-v15"></script>
+  <script src="js/engine_v12_balance.js?v=20261218-v15"></script>
+  <script src="js/engine_v13_battle.js"></script>
+  <script src="js/engine_v14_balance.js"></script>
+  <script src="js/engine_v15.js"></script>
+  <script src="js/battle2d_v8.js"></script>
+  <script src="js/audio_v10.js"></script>
+  <script src="js/battle2d_v10.js"></script>
+  <script src="js/battle2d_v13.js"></script>
+  <script src="js/battle2d_v15.js"></script>
+  <script src="js/ui.js?v=20261218-v15c"></script>
+  <script src="js/ui_v3.js?v=20261218-v15"></script>
+  <script src="js/ui_v4.js?v=20261218-v15"></script>
+  <script src="js/ui_v5.js?v=20261218-v15"></script>
+  <script src="js/ui_v6.js"></script>
+  <script src="js/ui_v7.js"></script>
+  <script src="js/ui_v8.js?v=20261218-v15"></script>
+  <script src="js/ui_v9.js"></script>
+  <script src="js/ui_v10_11.js?v=20261218-v15"></script>
+  <script src="js/ui_v12_balance.js"></script>
+  <script src="js/ui_v13_battle.js?v=20261218-v15"></script>
+  <script src="js/ui_v15.js"></script>
+</body>
+</html>

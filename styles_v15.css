@@ -1,0 +1,223 @@
+/* =====================================================================
+   v15 · 群雄压境 & 洞天仙阵 视觉与交互样式
+   ===================================================================== */
+
+.main-stage {
+  flex-direction: column;
+}
+
+.tab-view.active {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Global Live Urgency & Countdown Strip */
+.v15-urgency-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 14px;
+  background: linear-gradient(90deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.v15-urg-left,
+.v15-urg-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v15-urg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.v15-urg-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-line);
+}
+
+.v15-urg-pill.threat {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red);
+  animation: v15Pulse 1.6s ease-in-out infinite;
+}
+
+.v15-urg-pill.world-active {
+  background: var(--amber-soft);
+  border-color: var(--gold-line);
+  color: var(--amber);
+}
+
+.v15-urg-pill.guide {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@keyframes v15Pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.28); }
+  50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+}
+
+/* Building Cards with Song-Painting Artwork */
+.v15-bld-art-wrap {
+  width: 100%;
+  height: 88px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.v15-bld-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v15-beast-art {
+  width: 86px;
+  height: 86px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold-line);
+  flex-shrink: 0;
+  background: var(--bg-subtle);
+}
+
+.v15-beast-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v15-mine-art {
+  width: 100%;
+  height: 112px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid var(--gold-line);
+}
+
+.v15-mine-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Arrays, Artifact Spirits & Peak Factions Grids */
+.v15-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v15-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v15-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 11px 12px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v15-card.active {
+  border-color: var(--gold-line);
+  background: linear-gradient(135deg, rgba(196, 150, 63, 0.12), var(--bg-surface));
+  box-shadow: var(--shadow-sm);
+}
+
+.v15-card.risk-high {
+  border-color: var(--red);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), var(--bg-surface));
+}
+
+.v15-guide-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-line);
+  background: var(--amber-soft);
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+
+/* World Map Threat / Ally / World Event Overlays */
+.v15-threat-line {
+  stroke: #ef4444;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  animation: v15DashMove 1.2s linear infinite;
+}
+
+.v15-ally-line {
+  stroke: #10b981;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  opacity: 0.78;
+}
+
+@keyframes v15DashMove {
+  to { stroke-dashoffset: -22; }
+}
+
+.v15-we-node circle {
+  fill: #f59e0b;
+  stroke: #fff;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85));
+}
+
+.v15-threat-dot {
+  fill: #ef4444;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.v15-svg-label {
+  paint-order: stroke fill;
+  stroke: var(--bg-surface);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1220px) {
+  .v15-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
