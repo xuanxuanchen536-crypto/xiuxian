@@ -20,6 +20,25 @@
     return Math.max(min, Math.min(max, v));
   }
 
+  // Global weak-network auto-retry for asset images (up to 2 retries with backoff)
+  if (typeof document !== 'undefined' && !global.__v15ImgRetryBound) {
+    global.__v15ImgRetryBound = true;
+    document.addEventListener('error', (ev) => {
+      const el = ev && ev.target;
+      if (!el || el.tagName !== 'IMG') return;
+      const rawSrc = el.getAttribute('src') || '';
+      if (!rawSrc.startsWith('assets/')) return;
+      const attempt = parseInt(el.dataset.v15Retry || '0', 10);
+      if (attempt >= 2) return;
+      el.dataset.v15Retry = String(attempt + 1);
+      const base = rawSrc.replace(/([?&])retry=\d+/, '').replace(/[?&]$/, '');
+      const sep = base.includes('?') ? '&' : '?';
+      setTimeout(() => {
+        if (el.isConnected) el.src = `${base}${sep}retry=${attempt + 1}`;
+      }, attempt === 0 ? 700 : 1600);
+    }, true);
+  }
+
   const origRender = proto.render;
   const origRenderMaster = proto.renderMaster;
   const origRenderEstate = proto.renderEstate;
